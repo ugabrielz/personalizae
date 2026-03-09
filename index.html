@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PersonalizAÊ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --laranja: #FF914D;
+            --bege: #F1E6D8;
+            --marrom: #855720;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--bege);
+            color: var(--marrom);
+        }
+
+        header {
+            background: white;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nome-loja {
+            font-family: 'League Gothic', sans-serif;
+            font-size: 2rem;
+            color: var(--marrom);
+            letter-spacing: 2px;
+        }
+
+        .logo {
+            height: 60px;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--marrom);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--laranja);
+        }
+
+        .hero {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+        }
+
+        .hero p {
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+
+        .btn-principal {
+            margin-top: 30px;
+            display: inline-block;
+            background: var(--laranja);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn-principal:hover {
+            background: var(--marrom);
+        }
+
+        .catalogo {
+            padding: 60px 10%;
+        }
+
+        .catalogo h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-produtos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-produtos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .produto {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .produto:hover {
+            transform: translateY(-5px);
+        }
+
+        .produto img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .produto-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .preco {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .sobre {
+            padding: 60px 10%;
+            text-align: center;
+            background: white;
+        }
+
+        .sobre h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .sobre p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background: var(--laranja);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        .whatsapp-fixo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            font-size: 24px;
+            padding: 15px 18px;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: var(--marrom);
+            color: white;
+        }
+
+        /* RESPONSIVO HEADER */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 15px;
+            }
+
+            nav a {
+                display: block;
+                margin: 8px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-conteudo {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .modal-imagens {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .modal-imagens img {
+            width: 150px;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .fechar {
+            cursor: pointer;
+            font-size: 25px;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="logo.png" class="logo">
+        <h1 class="nome-loja">PersonalizAÊ</h1>
+    </div>
+
+    <nav>
+        <a href="#inicio">Página Inicial</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <h1>Você imagina, a gente personaliza.</h1>
+    <p>Seu produto, do seu jeito, com a sua cara.</p>
+    <a href="https://wa.me/5517991075617" class="btn-principal">Faça já seu pedido!</a>
+</section>
+
+<section class="catalogo" id="produtos">
+    <h2>Confira nossos produtos abaixo:</h2>
+
+    <div class="grid-produtos">
+        <div class="produto" onclick="abrirModalCopos()">
+            <img src="produtos/copo1.jpg">
+            <div class="produto-info">
+                <h3>Copos Térmicos</h3>
+                <p class="preco">R$ 189,90</p>
+                <p style="color: var(--laranja); font-weight: bold;">
+                    Clique para ver mais modelos
+                </p>
+            </div>
+        </div>
+
+        <div class="produto" onclick="abrirModalCanecas()">
+            <img src="produtos/caneca1.jpg">
+            <div class="produto-info">
+                <h3>Canecas</h3>
+                <p class="preco">R$ 189,90</p>
+                <p style="color: var(--laranja); font-weight: bold;">
+                    Clique para ver mais modelos
+                </p>
+            </div>
+        </div>
+
+        <div class="produto" onclick="abrirModalCamisetas()">
+            <img src="produtos/produto3.jpg">
+            <div class="produto-info">
+                <h3>Camisetas</h3>
+                <p class="preco">R$ 189,90</p>
+                <p style="color: var(--laranja); font-weight: bold;">
+                    Clique para ver mais modelos
+                </p>
+            </div>
+        </div>
+
+        <div class="produto" onclick="abrirModalMoletons()">
+            <img src="produtos/moletom1.jpg">
+            <div class="produto-info">
+                <h3>Moletons</h3>
+                <p class="preco">R$ 189,90</p>
+                <p style="color: var(--laranja); font-weight: bold;">
+                    Clique para ver mais modelos
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="modalCamisetas">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModalCamisetas()">×</span>
+        <h2>Camisetas Personalizadas</h2>
+        <div class="modal-imagens">
+            <img src="produtos/camisa1.jpg">
+            <img src="produtos/camisa2.jpg">
+            <img src="produtos/camisa3.jpg">
+        </div>
+        <a href="https://wa.me/5517991075617?text=Olá, tenho interesse nas camisetas!" class="btn-principal">
+           Comprar pelo WhatsApp
+        </a>
+    </div>
+</div>
+
+<div class="modal" id="modalCopos">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModalCopos()">×</span>
+        <h2>Copos Térmicos</h2>
+        <div class="modal-imagens">
+            <img src="produtos/copo1.jpg">
+            <img src="produtos/copo2.jpg">
+            <img src="produtos/copo3.jpg">
+        </div>
+        <a href="https://wa.me/5517991075617?text=Olá, tenho interesse nos copos térmicos!" class="btn-principal">
+           Comprar pelo WhatsApp
+        </a>
+    </div>
+</div>
+
+<div class="modal" id="modalCanecas">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModalCanecas()">×</span>
+        <h2>Canecas</h2>
+        <div class="modal-imagens">
+            <img src="produtos/caneca1.jpg">
+            <img src="produtos/caneca2.jpg">
+            <img src="produtos/caneca3.jpg">
+        </div>
+        <a href="https://wa.me/5517991075617?text=Olá, tenho interesse nas canecas personalizadas!" class="btn-principal">
+           Comprar pelo WhatsApp
+        </a>
+    </div>
+</div>
+
+<div class="modal" id="modalMoletons">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModalMoletons()">×</span>
+        <h2>Moletons</h2>
+        <div class="modal-imagens">
+            <img src="produtos/moletom1.jpg">
+            <img src="produtos/moletom2.jpg">
+            <img src="produtos/moletom3.jpg">
+        </div>
+        <a href="https://wa.me/5517991075617?text=Olá, tenho interesse nos moletons personalizados!" class="btn-principal">
+           Comprar pelo WhatsApp
+        </a>
+    </div>
+</div>
+
+<section id="sobre" class="sobre">
+    <h2>Sobre Nós</h2>
+    <p>
+        A PersonalizAÊ nasceu com o objetivo de transformar ideias em produtos únicos.
+        Trabalhamos com personalização de copos, canecas, camisetas e moletons,
+        sempre priorizando qualidade, criatividade e atenção aos detalhes.
+    </p>
+</section>
+
+<a href="https://wa.me/5517991075617" class="whatsapp-fixo">💬</a>
+
+<footer>
+    © 2026 PersonalizAÊ - Todos os direitos reservados
+</footer>
+
+<script>
+    function abrirModalCamisetas() {
+        document.getElementById("modalCamisetas").style.display = "flex";
+    }
+    function fecharModalCamisetas() {
+        document.getElementById("modalCamisetas").style.display = "none";
+    }
+
+    function abrirModalCopos() {
+        document.getElementById("modalCopos").style.display = "flex";
+    }
+    function fecharModalCopos() {
+        document.getElementById("modalCopos").style.display = "none";
+    }
+
+    function abrirModalCanecas() {
+        document.getElementById("modalCanecas").style.display = "flex";
+    }
+    function fecharModalCanecas() {
+        document.getElementById("modalCanecas").style.display = "none";
+    }
+
+    function abrirModalMoletons() {
+        document.getElementById("modalMoletons").style.display = "flex";
+    }
+    function fecharModalMoletons() {
+        document.getElementById("modalMoletons").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        let modalCamisetas = document.getElementById("modalCamisetas");
+        let modalCanecas = document.getElementById("modalCanecas");
+        let modalCopos = document.getElementById("modalCopos");
+        let modalMoletons = document.getElementById("modalMoletons");
+
+        if (event.target === modalCamisetas) {
+            modalCamisetas.style.display = "none";
+        }
+        if (event.target === modalCanecas) {
+            modalCanecas.style.display = "none";
+        }
+        if (event.target === modalCopos) {
+            modalCopos.style.display = "none";
+        }
+        if (event.target === modalMoletons) {
+            modalMoletons.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
